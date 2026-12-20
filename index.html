@@ -2699,8 +2699,16 @@ const routeKey = no => String(no || '').replace(/[^0-9]/g, '');
 /* 네이버지도 버스: 평창·정선 시내버스 실시간 위치(노선별 도착·차량 위치) */
 const naverBusUrl = no => {
   const raw = String(no || '').trim();
+  let area = '', name = raw;
   const m = raw.match(/^\[([^\]]+)\]\s*(.*)$/);
-  const q = encodeURIComponent((m ? m[1] + ' ' + m[2] : '평창·정선 ' + raw) + '번 버스');
+  if (m) { area = m[1]; name = m[2]; }
+  else {
+    const list = (typeof BUS !== 'undefined' && BUS.city) || [];
+    const hit = list.find(r => String(r.no) === raw) || list.find(r => String(r.no).replace(/^\[[^\]]+\]\s*/, '').replace(/[^0-9]/g, '') === raw.replace(/[^0-9]/g, ''));
+    if (hit) { const hm = String(hit.no).match(/^\[([^\]]+)\]\s*(.*)$/); if (hm) { area = hm[1]; name = hm[2]; } else name = String(hit.no); }
+  }
+  if (!area) area = '평창';
+  const q = encodeURIComponent(area + ' ' + name + '번 버스');
   return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
     ? 'https://m.map.naver.com/bus/search?query=' + q
     : 'https://map.naver.com/p/search/' + q;
@@ -2709,7 +2717,7 @@ function liveBtn(no, cls){
   const k = routeKey(no);
   if (!k) return '';
   const tip = k + '번 버스 실시간 위치 — 네이버지도에서 지금 어디 있는지 확인';
-  return `<a class="${cls || 'rtbtn'} live" href="${naverBusUrl(k)}" target="_blank" rel="noopener" title="${tip}" aria-label="${tip}">실시간 위치</a>`;
+  return `<a class="${cls || 'rtbtn'} live" href="${naverBusUrl(no)}" target="_blank" rel="noopener" title="${tip}" aria-label="${tip}">실시간 위치</a>`;
 }
 
 function routeBtn(no){
