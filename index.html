@@ -2697,7 +2697,14 @@ const bandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 
 const ROUTE_SET = new Set(ROUTE_NOS);
 const routeKey = no => String(no || '').replace(/[^0-9]/g, '');
 /* 네이버지도 버스: 평창·정선 시내버스 실시간 위치(노선별 도착·차량 위치) */
-const naverBusUrl = no => 'https://map.naver.com/p/search/' + encodeURIComponent('평창·정선 ' + no + ' 번 버스');
+const naverBusUrl = no => {
+  const raw = String(no || '').trim();
+  const m = raw.match(/^\[([^\]]+)\]\s*(.*)$/);
+  const q = encodeURIComponent((m ? m[1] + ' ' + m[2] : '평창·정선 ' + raw) + '번 버스');
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    ? 'https://m.map.naver.com/bus/search?query=' + q
+    : 'https://map.naver.com/p/search/' + q;
+};
 function liveBtn(no, cls){
   const k = routeKey(no);
   if (!k) return '';
