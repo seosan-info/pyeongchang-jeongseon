@@ -1,6 +1,6 @@
 # 평창군·정선군 생활정보
 
-https://seosan-info.github.io/pyeongchang-jeongseon/
+https://today-local.com/pyeongchang-jeongseon/
 
 강원특별자치도 평창군·정선군 주민을 위한 생활정보 정적 사이트입니다.
 

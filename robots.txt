@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seosan-info.github.io/pyeongchang-jeongseon/sitemap.xml
+Sitemap: https://today-local.com/pyeongchang-jeongseon/sitemap.xml
